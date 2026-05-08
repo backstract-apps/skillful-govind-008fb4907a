@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: skillful-govind-008fb4907a-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-a2e2d9-coll-e0c23ad3add342548a952d11bcbe7bd4/ # e.g. /infallible-naveen-... skillful-govind-008fb4907a/
+  scaleTargetRef:
+    name: skillful-govind-008fb4907a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: skillful-govind-008fb4907a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
